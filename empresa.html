@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buscar Empresa por RUT | Datos SII Chile | RutVerificador.cl</title>
+  <meta name="description" content="Encuentra la razón social, giro y dirección de cualquier empresa en Chile ingresando su RUT. Consulta gratuita con datos oficiales del SII.">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header></header>
+  <main>
+    <section class="section-padding container">
+      <div style="text-align: center; margin-bottom: 3rem;">
+        <h1 style="font-size: 2.5rem; color: var(--primary);">Buscador de Empresas</h1>
+        <p>Obtén la ficha tributaria completa de personas jurídicas en Chile.</p>
+      </div>
+      
+      <div style="max-width: 600px; margin: 0 auto; background: var(--surface); padding: 2rem; border-radius: var(--radius); box-shadow: var(--shadow);">
+        <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+          <input type="text" id="rut-input" placeholder="Ej: 76.123.456-K" style="flex: 1; padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius);">
+          <button id="search-btn" class="btn btn-primary">Buscar</button>
+        </div>
+        <div id="results" style="display: none; border-top: 1px solid var(--border); margin-top: 2rem; padding-top: 1.5rem;">
+           <!-- Results injected here -->
+        </div>
+      </div>
+
+      <article style="max-width: 800px; margin: 4rem auto 0;" class="seo-content">
+        <h2>¿Cómo buscar el RUT de una empresa?</h2>
+        <p>Para buscar una empresa en Chile, necesitas conocer su número de RUT. Las empresas suelen tener RUTs que comienzan sobre los 50 millones. Ingresa el número en nuestro buscador para obtener:</p>
+        <ul>
+          <li><strong>Razón Social:</strong> El nombre legal registrado.</li>
+          <li><strong>Giro Comercial:</strong> A qué se dedica la empresa.</li>
+          <li><strong>Situación Tributaria:</strong> Si está habilitada para facturar.</li>
+          <li><strong>Dirección:</strong> Domicilio tributario registrado ante el SII.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+  <footer></footer>
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Logic similar to index.html but simplified for this page
+    const searchBtn = document.getElementById('search-btn');
+    const input = document.getElementById('rut-input');
+    const results = document.getElementById('results');
+
+    searchBtn.addEventListener('click', async () => {
+      const val = input.value;
+      if(!validateRUT(val)) return alert('RUT Inválido');
+      results.innerHTML = '<p>Cargando...</p>';
+      results.style.display = 'block';
+      const data = await fetchRUTData(val);
+      if(data) {
+        results.innerHTML = `
+          <h3 style="margin-bottom: 1rem;">${data.razon_social}</h3>
+          <p><strong>RUT:</strong> ${formatRUT(val)}</p>
+          <p><strong>Giro:</strong> ${data.giro}</p>
+          <p><strong>Dirección:</strong> ${data.direccion}</p>
+        `;
+      }
+    });
+  </script>
+</body>
+</html>

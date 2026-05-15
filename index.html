@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RutVerificador.cl | Búsqueda y Validación de RUT SII Chile Gratis</title>
+  <meta name="description" content="Consulta y valida el RUT de personas y empresas en Chile. Accede a datos oficiales del SII: razón social, giro, dirección y situación tributaria gratis y rápido.">
+  <link rel="canonical" href="https://rutverificador.cl/" />
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rutverificador.cl/">
+  <meta property="og:title" content="RutVerificador.cl | Validador de RUT y Buscador SII">
+  <meta property="og:description" content="La herramienta líder en Chile para buscar empresas y validar RUTs. Información del Servicio de Impuestos Internos (SII).">
+  <meta property="og:image" content="https://rutverificador.cl/assets/img/og-image.jpg">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://rutverificador.cl/">
+  <meta property="twitter:title" content="RutVerificador.cl | Validador de RUT y Buscador SII">
+  <meta property="twitter:description" content="Consulta RUTs de forma rápida y segura. Datos oficiales y gratuitos.">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: white;
+      padding: 6rem 0;
+      text-align: center;
+    }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 1.5rem; }
+    .search-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      max-width: 700px;
+      margin: -5rem auto 0;
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+      color: var(--fg);
+      position: relative;
+      z-index: 10;
+    }
+    .search-input-group {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .search-input-group input {
+      flex: 1;
+      padding: 1.25rem;
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 1.25rem;
+      background: var(--bg);
+      color: var(--fg);
+      transition: var(--transition);
+    }
+    .search-input-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(26, 35, 126, 0.1);
+    }
+    .results-card {
+      margin-top: 2rem;
+      display: none;
+      text-align: left;
+      border-top: 1px solid var(--border);
+      padding-top: 2rem;
+    }
+    .result-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px dashed var(--border);
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .result-label { font-weight: 700; color: var(--muted); min-width: 150px; }
+    .result-value { font-weight: 500; flex: 1; text-align: right; }
+    
+    .badge {
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .badge-active { background: #e8f5e9; color: var(--success); }
+    .badge-inactive { background: #ffebee; color: var(--error); }
+    
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.5rem;
+      margin-top: 4rem;
+    }
+    .feature-card {
+      padding: 2.5rem;
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .feature-icon { font-size: 3rem; margin-bottom: 1.5rem; display: block; }
+
+    .how-it-works {
+      background: var(--surface);
+      padding: 6rem 0;
+    }
+    .step-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 3rem;
+      text-align: center;
+    }
+    .step-number {
+      width: 60px;
+      height: 60px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin: 0 auto 1.5rem;
+    }
+
+    .seo-content {
+      line-height: 1.8;
+      font-size: 1.1rem;
+    }
+    .seo-content h2 { font-size: 2.2rem; color: var(--primary); margin: 3rem 0 1.5rem; }
+    .seo-content h3 { font-size: 1.6rem; color: var(--primary-light); margin: 2rem 0 1rem; }
+    .seo-content p { margin-bottom: 1.5rem; }
+    .seo-content ul { margin-bottom: 2rem; padding-left: 1.5rem; }
+    .seo-content li { margin-bottom: 0.5rem; }
+
+    .faq-item {
+      background: var(--surface);
+      border-radius: var(--radius);
+      margin-bottom: 1rem;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .faq-question {
+      padding: 1.5rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: var(--transition);
+    }
+    .faq-question:hover { background: rgba(0,0,0,0.02); }
+    .faq-answer {
+      padding: 0 1.5rem 1.5rem;
+      display: none;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+    }
+
+    .spinner {
+      width: 24px;
+      height: 24px;
+      border: 3px solid rgba(0,0,0,0.1);
+      border-radius: 50%;
+      border-top-color: var(--primary);
+      animation: spin 1s linear infinite;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 0.75rem;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 600px) {
+      .search-input-group { flex-direction: column; }
+      .search-btn { width: 100%; }
+      .result-label { text-align: left; min-width: 100%; }
+      .result-value { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <header></header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Buscador de RUT Profesional</h1>
+        <p>Valida RUTs y obtén información tributaria oficial del SII en segundos.</p>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="search-card">
+        <div class="search-input-group">
+          <input type="text" id="rut-input" placeholder="Ej: 76.123.456-K o 12345678-9" autocomplete="off">
+          <button id="search-btn" class="btn btn-primary">Buscar Ahora</button>
+        </div>
+        <p id="error-msg" style="color: var(--error); font-size: 0.9rem; display: none; margin-top: 0.5rem;"></p>
+        
+        <div id="loading" style="display: none; text-align: center; margin: 2rem 0;">
+          <div class="spinner"></div> Consultando bases de datos del SII...
+        </div>
+
+        <div id="results" class="results-card">
+          <div class="result-item">
+            <span class="result-label">Razón Social</span>
+            <span id="res-name" class="result-value">-</span>
+          </div>
+          <div class="result-item">
+            <span class="result-label">RUT</span>
+            <span id="res-rut" class="result-value">-</span>
+          </div>
+          <div class="result-item">
+            <span class="result-label">Giro Comercial</span>
+            <span id="res-giro" class="result-value">-</span>
+          </div>
+          <div class="result-item">
+            <span class="result-label">Dirección</span>
+            <span id="res-address" class="result-value">-</span>
+          </div>
+          <div class="result-item">
+            <span class="result-label">Estado Tributario</span>
+            <span id="res-status" class="badge">Activo</span>
+          </div>
+          <div class="result-item" style="border-bottom: none; margin-top: 1.5rem; gap: 1rem;">
+            <button class="btn" style="background: var(--bg); border: 1px solid var(--border); flex: 1;" onclick="copyResults()">📋 Copiar</button>
+            <button class="btn" style="background: var(--bg); border: 1px solid var(--border); flex: 1;" onclick="shareResults()">🔗 Compartir</button>
+          </div>
+        </div>
+
+        <div class="history-card" id="history-container" style="display: none; margin-top: 2rem; border-top: 1px solid var(--border); padding-top: 1rem;">
+          <span style="font-size: 0.85rem; font-weight: 700; color: var(--muted); text-transform: uppercase;">Recientes:</span>
+          <div class="history-list" id="history-list" style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.5rem;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section-padding container">
+      <div style="text-align: center; margin-bottom: 4rem;">
+        <h2 style="font-size: 2.5rem; color: var(--primary);">Características Principales</h2>
+        <p style="color: var(--muted); max-width: 700px; margin: 1rem auto;">Por qué somos la mejor opción para la validación de RUT en Chile.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card animate-on-scroll">
+          <span class="feature-icon">⚡</span>
+          <h3>Velocidad Extrema</h3>
+          <p>Resultados en menos de 1 segundo gracias a nuestra infraestructura optimizada.</p>
+        </div>
+        <div class="feature-card animate-on-scroll">
+          <span class="feature-icon">🛡️</span>
+          <h3>Validación Módulo 11</h3>
+          <p>Algoritmo matemático oficial para asegurar que cada dígito verificador sea correcto.</p>
+        </div>
+        <div class="feature-card animate-on-scroll">
+          <span class="feature-icon">📁</span>
+          <h3>Datos del SII</h3>
+          <p>Información fidedigna de contribuyentes, giros y actividades económicas (ACTECO).</p>
+        </div>
+        <div class="feature-card animate-on-scroll">
+          <span class="feature-icon">📱</span>
+          <h3>Multi-dispositivo</h3>
+          <p>Diseño responsivo que funciona perfectamente en smartphones, tablets y desktops.</p>
+        </div>
+        <div class="feature-card animate-on-scroll">
+          <span class="feature-icon">🌙</span>
+          <h3>Modo Oscuro</h3>
+          <p>Cuida tu vista con nuestra interfaz adaptable a condiciones de baja luz.</p>
+        </div>
+        <div class="feature-card animate-on-scroll">
+          <span class="feature-icon">🆓</span>
+          <h3>100% Gratuito</h3>
+          <p>Sin registros ni pagos ocultos. Consulta todos los RUTs que necesites.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+      <div class="container">
+        <div style="text-align: center; margin-bottom: 4rem;">
+          <h2 style="font-size: 2.5rem; color: var(--primary);">¿Cómo Funciona?</h2>
+          <p>Tres simples pasos para obtener la información que buscas.</p>
+        </div>
+        <div class="step-grid">
+          <div class="animate-on-scroll">
+            <div class="step-number">1</div>
+            <h3>Ingresa el RUT</h3>
+            <p>Escribe el número con o sin puntos y guion. Nuestro sistema lo procesa automáticamente.</p>
+          </div>
+          <div class="animate-on-scroll">
+            <div class="step-number">2</div>
+            <h3>Presiona Buscar</h3>
+            <p>Consultamos en tiempo real las bases de datos públicas para traerte información fresca.</p>
+          </div>
+          <div class="animate-on-scroll">
+            <div class="step-number">3</div>
+            <h3>Obtén Detalles</h3>
+            <p>Revisa la Razón Social, el Giro y la Situación Tributaria del contribuyente al instante.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Long-form SEO Content Section -->
+    <section class="section-padding container">
+      <article class="seo-content">
+        <h2>Guía Completa: Todo sobre el RUT, el RUN y la Validación en Chile</h2>
+        <p>En Chile, el sistema de identificación es fundamental tanto para la vida cotidiana de los ciudadanos como para el funcionamiento del ecosistema empresarial. Entender qué es el <strong>RUT (Rol Único Tributario)</strong>, cómo se diferencia del <strong>RUN (Rol Único Nacional)</strong> y cómo interactúan con organismos como el <strong>Servicio de Impuestos Internos (SII)</strong> y el <strong>Registro Civil</strong> es esencial para cualquier trámite legal o comercial.</p>
+
+        <h3>¿Qué es el RUT (Rol Único Tributario)?</h3>
+        <p>El <strong>RUT</strong> es un número único e irrepetible que el Estado de Chile otorga a cada contribuyente, ya sea una persona natural o una persona jurídica (empresas, fundaciones, etc.). Este número tiene como objetivo principal identificar a los sujetos de impuestos para que el <strong>SII</strong> pueda llevar un control administrativo y tributario eficiente.</p>
+        <p>Para las empresas, el RUT es el equivalente a su "cédula de identidad". Sin él, una organización no puede realizar un <strong>Inicio de Actividades</strong>, abrir cuentas bancarias corporativas ni emitir documentos tributarios electrónicos (DTE) como facturas o boletas.</p>
+
+        <h3>Diferencia entre RUT y RUN</h3>
+        <p>Es común que en el lenguaje coloquial se usen ambos términos indistintamente, pero existen diferencias técnicas marcadas:</p>
+        <ul>
+          <li><strong>RUN (Rol Único Nacional):</strong> Es el número de identificación para personas naturales. Lo asigna el <strong>Registro Civil Chile</strong> al nacer o al obtener la residencia. Aparece en la Cédula de Identidad.</li>
+          <li><strong>RUT (Rol Único Tributario):</strong> Es el identificador tributario. En el caso de las personas naturales, el SII utiliza el mismo número de su RUN como RUT. Sin embargo, para las <strong>personas jurídicas</strong>, el RUT es un número nuevo asignado por el SII que no guarda relación con los RUN de sus socios o fundadores.</li>
+        </ul>
+
+        <h3>La importancia de la Validación de RUT</h3>
+        <p>Validar un RUT no es solo un capricho técnico, sino una necesidad de seguridad. En el mundo de los negocios, verificar que un proveedor o cliente tiene un RUT válido y activo es el primer paso para prevenir fraudes. Un RUT mal ingresado puede llevar a errores en la facturación, problemas en las declaraciones juradas ante el <strong>SII</strong> y retrasos en los pagos.</p>
+        <p>Nuestra herramienta de <strong>Validación de RUT</strong> utiliza el algoritmo oficial para asegurar que el formato sea correcto antes de realizar cualquier consulta externa. Esto ahorra tiempo y evita errores comunes de digitación.</p>
+
+        <h3>El Algoritmo Módulo 11 y el Dígito Verificador</h3>
+        <p>El formato de un RUT chileno consta de dos partes: el número base y el <strong>Dígito Verificador (DV)</strong>, separados por un guion. El DV puede ser un número del 0 al 9 o la letra "K".</p>
+        <p>El cálculo se realiza mediante el sistema <strong>Módulo 11</strong>. El proceso es el siguiente:</p>
+        <ol>
+          <li>Se toman los dígitos del RUT de derecha a izquierda.</li>
+          <li>Se multiplica cada dígito por una serie numérica constante (2, 3, 4, 5, 6, 7) de forma cíclica.</li>
+          <li>Se suman los resultados de estas multiplicaciones.</li>
+          <li>Se divide la suma total por 11 para obtener el resto.</li>
+          <li>Se resta el resto de 11. Si el resultado es 11, el DV es 0. Si es 10, el DV es K. Si es otro número, ese es el DV.</li>
+        </ol>
+
+        <h3>Contribuyentes y Situación Tributaria</h3>
+        <p>Al realizar una búsqueda en RutVerificador.cl, uno de los datos más críticos que entregamos es la <strong>Situación Tributaria</strong>. Un <strong>contribuyente</strong> puede estar en varios estados:</p>
+        <ul>
+          <li><strong>Vigente con Inicio de Actividades:</strong> El contribuyente está operando normalmente ante el SII.</li>
+          <li><strong>Sin Inicio de Actividades:</strong> El RUT existe pero no ha formalizado su actividad económica.</li>
+          <li><strong>Término de Giro:</strong> La empresa ha dejado de existir legalmente para efectos tributarios.</li>
+          <li><strong>Suspendido:</strong> El SII ha bloqueado temporalmente al contribuyente por irregularidades o falta de cumplimiento.</li>
+        </ul>
+
+        <h3>Razón Social y Giro Comercial</h3>
+        <p>La <strong>Razón Social</strong> es el nombre legal con el que una empresa está inscrita en el Conservador de Bienes Raíces o el Registro de Empresas y Sociedades (Tu Empresa en un Día). Es distinto al "Nombre de Fantasía", que es el que el público general conoce.</p>
+        <p>El <strong>Giro Comercial</strong> o actividad económica define a qué se dedica la empresa. El SII utiliza códigos denominados <strong>ACTECO</strong> para clasificar estas actividades. Por ejemplo, una empresa puede tener giros relacionados con "Venta al por menor de prendas de vestir" o "Servicios de Consultoría Informática".</p>
+
+        <h3>Tipos de RUT: Persona Natural vs Persona Jurídica</h3>
+        <p>Es importante distinguir los rangos numéricos para identificar rápidamente el tipo de entidad:</p>
+        <ul>
+          <li><strong>Personas Naturales:</strong> Generalmente los números van desde el 1 al 30 millones (a medida que la población crece).</li>
+          <li><strong>Personas Jurídicas (Empresas):</strong> Históricamente comenzaban en los 90 millones, pero debido al alto volumen de creación de empresas, ahora es común ver RUTs de empresas en el rango de los 50, 60 y 70 millones.</li>
+          <li><strong>Inversionistas Extranjeros:</strong> Poseen un RUT provisorio que suele comenzar con el número 48.</li>
+        </ul>
+
+        <h3>Casos de Uso: ¿Cuándo usar un Buscador de RUT?</h3>
+        <p>Existen múltiples escenarios donde nuestra herramienta es indispensable:</p>
+        <ul>
+          <li><strong>Búsqueda de Proveedores:</strong> Antes de contratar a una empresa, verifica su dirección y si su giro coincide con lo que te ofrecen.</li>
+          <li><strong>Emisión de Documentos:</strong> Si necesitas emitir una factura y solo tienes el nombre de la empresa, puedes buscar el RUT para completar los datos legales.</li>
+          <li><strong>Validación de Identidad:</strong> En procesos de reclutamiento para confirmar que los datos entregados por un candidato son consistentes.</li>
+          <li><strong>Verificación de Dirección:</strong> Para envíos de correspondencia legal o comercial.</li>
+        </ul>
+
+        <h2>Preguntas Frecuentes sobre el RUT en Chile</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <div class="faq-question">¿Es gratis consultar el RUT aquí? <span>+</span></div>
+            <div class="faq-answer">Sí, RutVerificador.cl es una herramienta 100% gratuita y abierta a todo el público. No necesitas crear una cuenta ni pagar suscripciones para realizar búsquedas ilimitadas.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">¿De dónde obtienen la información? <span>+</span></div>
+            <div class="faq-answer">Los datos mostrados provienen de fuentes públicas y oficiales como el Servicio de Impuestos Internos (SII). Nosotros actuamos como un puente para facilitar la visualización de esta información de manera moderna y amigable.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">¿Puedo buscar el RUT de una persona por su nombre? <span>+</span></div>
+            <div class="faq-answer">Nuestra herramienta está optimizada para la búsqueda por número de RUT. Debido a las leyes de protección de datos personales, la búsqueda inversa (por nombre) es limitada para personas naturales, pero muy efectiva para razones sociales de empresas.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">¿Qué hago si un RUT me sale como inválido? <span>+</span></div>
+            <div class="faq-answer">Primero, asegúrate de haberlo digitado correctamente, incluyendo el dígito verificador. Si el error persiste, es probable que ese número no cumpla con el algoritmo Módulo 11 y, por lo tanto, no sea un RUT real.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">¿Cómo sé si una empresa puede emitir facturas? <span>+</span></div>
+            <div class="faq-answer">En los resultados de búsqueda, revisa el campo de "Estado Tributario" o las actividades económicas. Una empresa con inicio de actividades vigente y sin anotaciones negativas suele estar habilitada para emitir DTEs.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">¿Qué es el inicio de actividades? <span>+</span></div>
+            <div class="faq-answer">Es la declaración jurada que se hace ante el SII para indicar que se comenzará a realizar negocios que generen rentas. Es un paso obligatorio para cualquier emprendimiento en Chile.</div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Stats Counter -->
+    <section class="stats-section section-padding" style="background: var(--primary); color: white; text-align: center;">
+      <div class="container">
+        <div style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 3rem;">
+          <div>
+            <div style="font-size: 3.5rem; font-weight: 800;" class="counter" data-target="500000">0</div>
+            <p style="opacity: 0.8; font-weight: 600;">Consultas al Mes</p>
+          </div>
+          <div>
+            <div style="font-size: 3.5rem; font-weight: 800;" class="counter" data-target="15000000">0</div>
+            <p style="opacity: 0.8; font-weight: 600;">RUTs en Base de Datos</p>
+          </div>
+          <div>
+            <div style="font-size: 3.5rem; font-weight: 800;" class="counter" data-target="100">0</div>
+            <p style="opacity: 0.8; font-weight: 600;">% Disponibilidad</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recent Blog Posts -->
+    <section class="section-padding container">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem;">
+        <div>
+          <h2 style="font-size: 2.2rem; color: var(--primary);">Último en nuestro Blog</h2>
+          <p style="color: var(--muted);">Aprende más sobre trámites y tributación en Chile.</p>
+        </div>
+        <a href="blog.html" class="btn" style="border: 1px solid var(--primary); color: var(--primary);">Ver Todo el Blog</a>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+        <div class="feature-card animate-on-scroll" style="text-align: left; padding: 0; overflow: hidden;">
+          <div style="height: 200px; background: #ddd; display: flex; align-items: center; justify-content: center; font-size: 3rem;">📰</div>
+          <div style="padding: 2rem;">
+            <h3 style="margin-bottom: 1rem;"><a href="blog-que-es-rut.html">¿Qué es el RUT chileno? Guía para Extranjeros</a></h3>
+            <p style="font-size: 0.95rem; color: var(--muted); margin-bottom: 1.5rem;">Descubre todo lo que necesitas saber sobre el Rol Único Tributario si acabas de llegar a Chile...</p>
+            <span style="font-size: 0.85rem; color: var(--primary); font-weight: 700;">Leer más &rarr;</span>
+          </div>
+        </div>
+        <!-- More post stubs can be added here -->
+      </div>
+    </section>
+  </main>
+
+  <footer></footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Page Logic
+    const rutInput = document.getElementById('rut-input');
+    const searchBtn = document.getElementById('search-btn');
+    const resultsDiv = document.getElementById('results');
+    const loadingDiv = document.getElementById('loading');
+    const errorMsg = document.getElementById('error-msg');
+    
+    const searchRUT = async (val) => {
+      const rawValue = val || rutInput.value;
+      if (!rawValue) return;
+      
+      errorMsg.style.display = 'none';
+      resultsDiv.style.display = 'none';
+      
+      if (!validateRUT(rawValue)) {
+        errorMsg.textContent = '❌ El RUT ingresado no es válido. Revisa los dígitos.';
+        errorMsg.style.display = 'block';
+        return;
+      }
+
+      loadingDiv.style.display = 'block';
+      searchBtn.disabled = true;
+
+      const data = await fetchRUTData(rawValue);
+      
+      loadingDiv.style.display = 'none';
+      searchBtn.disabled = false;
+
+      if (data && data.razon_social) {
+        document.getElementById('res-name').textContent = data.razon_social;
+        document.getElementById('res-rut').textContent = formatRUT(rawValue);
+        document.getElementById('res-giro').textContent = data.giro || 'No especificado';
+        document.getElementById('res-address').textContent = data.direccion || 'No disponible';
+        
+        const statusEl = document.getElementById('res-status');
+        if (data.actividades && data.actividades.length > 0) {
+           statusEl.textContent = 'Activo';
+           statusEl.className = 'badge badge-active';
+        } else {
+           statusEl.textContent = 'Sin Actividad';
+           statusEl.className = 'badge badge-inactive';
+        }
+        
+        resultsDiv.style.display = 'block';
+        resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        saveSearch(cleanRUT(rawValue), data);
+        updateHistoryUI();
+      } else {
+        errorMsg.textContent = '⚠️ No se encontraron datos para este RUT en el SII.';
+        errorMsg.style.display = 'block';
+      }
+    };
+
+    const updateHistoryUI = () => {
+      const history = JSON.parse(localStorage.getItem('rut_history') || '[]');
+      const container = document.getElementById('history-container');
+      const list = document.getElementById('history-list');
+      if (history.length > 0) {
+        container.style.display = 'block';
+        list.innerHTML = history.map(h => `
+          <span class="history-tag" onclick="searchRUT('${h.rut}')" style="background: var(--bg); border: 1px solid var(--border); padding: 0.3rem 0.8rem; border-radius: 20px; cursor: pointer; font-size: 0.85rem; font-weight: 500; transition: var(--transition);">
+            ${h.rut}
+          </span>
+        `).join('');
+      }
+    };
+
+    searchBtn.addEventListener('click', () => searchRUT());
+    rutInput.addEventListener('keypress', (e) => { if(e.key === 'Enter') searchRUT(); });
+    rutInput.addEventListener('input', (e) => { e.target.value = formatRUT(e.target.value); });
+
+    // FAQ Accordion
+    document.addEventListener('click', (e) => {
+      const q = e.target.closest('.faq-question');
+      if (q) {
+        const answer = q.nextElementSibling;
+        const isOpen = answer.style.display === 'block';
+        answer.style.display = isOpen ? 'none' : 'block';
+        q.querySelector('span').textContent = isOpen ? '+' : '-';
+        q.style.background = isOpen ? 'transparent' : 'rgba(0,0,0,0.02)';
+      }
+    });
+
+    // Counters
+    const startCounters = () => {
+      document.querySelectorAll('.counter').forEach(counter => {
+        const target = +counter.getAttribute('data-target');
+        const count = +counter.innerText;
+        const speed = target / 100;
+        
+        const updateCount = () => {
+          const current = +counter.innerText;
+          if (current < target) {
+            counter.innerText = Math.ceil(current + speed);
+            setTimeout(updateCount, 20);
+          } else {
+            counter.innerText = target.toLocaleString();
+          }
+        }
+        updateCount();
+      });
+    };
+
+    // Trigger counters on scroll
+    const statsSection = document.querySelector('.stats-section');
+    const statsObserver = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) {
+        startCounters();
+        statsObserver.disconnect();
+      }
+    });
+    statsObserver.observe(statsSection);
+
+    updateHistoryUI();
+
+    function copyResults() {
+      const text = `RUT: ${document.getElementById('res-rut').textContent}\nRazón Social: ${document.getElementById('res-name').textContent}\nGiro: ${document.getElementById('res-giro').textContent}\nEstado: ${document.getElementById('res-status').textContent}`;
+      navigator.clipboard.writeText(text);
+      alert('Información copiada al portapapeles');
+    }
+
+    function shareResults() {
+      const name = document.getElementById('res-name').textContent;
+      const text = `Consulta los datos de ${name} en RutVerificador.cl`;
+      if (navigator.share) {
+        navigator.share({ title: 'Consulta de RUT', text: text, url: window.location.href });
+      } else {
+        prompt('Copia este enlace para compartir:', window.location.href);
+      }
+    }
+  </script>
+
+  <!-- Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "RutVerificador.cl",
+    "url": "https://rutverificador.cl/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "abstract": "Herramienta gratuita para la consulta y validación de RUT en Chile.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "CLP"
+    }
+  }
+  </script>
+</body>
+</html>

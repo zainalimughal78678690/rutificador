@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git -C \"C:\\\\Users\\\\Mehmood\\\\Downloads\\\\rut-verificador-cl\" status)",
+      "Bash(git add *)"
+    ]
+  }
+}

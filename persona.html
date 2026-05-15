@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Validar RUT Persona Natural | RutVerificador.cl</title>
+  <meta name="description" content="Valida el RUT de cualquier persona natural en Chile. Asegura que el dígito verificador sea correcto con nuestra herramienta gratuita.">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header></header>
+  <main>
+    <section class="section-padding container">
+      <div style="text-align: center; margin-bottom: 3rem;">
+        <h1 style="font-size: 2.5rem; color: var(--primary);">Validar RUT de Persona</h1>
+        <p>Verifica si un RUT de persona natural es matemáticamente válido.</p>
+      </div>
+      
+      <div style="max-width: 600px; margin: 0 auto; background: var(--surface); padding: 2rem; border-radius: var(--radius); box-shadow: var(--shadow);">
+        <div style="margin-bottom: 1.5rem;">
+          <input type="text" id="rut-input" placeholder="Ej: 12.345.678-9" style="width: 100%; padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius); font-size: 1.2rem; text-align: center;">
+        </div>
+        <div id="status" style="text-align: center; font-weight: 700; font-size: 1.5rem; min-height: 2rem;"></div>
+      </div>
+
+      <article style="max-width: 800px; margin: 4rem auto 0;" class="seo-content">
+        <h2>¿Cómo validar un RUT de persona?</h2>
+        <p>Las personas naturales en Chile poseen un RUN (Rol Único Nacional) que actúa como su RUT ante el SII. Este número es correlativo y se asigna por orden de inscripción en el Registro Civil.</p>
+        <p>Nuestra herramienta de validación para personas permite:</p>
+        <ul>
+          <li>Confirmar si el <strong>dígito verificador</strong> coincide con el número base.</li>
+          <li>Evitar errores en contratos, formularios de salud o trámites bancarios.</li>
+          <li>Identificar si un RUT cumple con el formato estándar chileno.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+  <footer></footer>
+  <script src="assets/js/main.js"></script>
+  <script>
+    const input = document.getElementById('rut-input');
+    const status = document.getElementById('status');
+
+    input.addEventListener('input', (e) => {
+      const val = e.target.value;
+      if (!val) {
+        status.textContent = '';
+        return;
+      }
+      if (validateRUT(val)) {
+        status.textContent = '✅ RUT VÁLIDO';
+        status.style.color = 'var(--success)';
+      } else {
+        status.textContent = '❌ RUT INVÁLIDO';
+        status.style.color = 'var(--error)';
+      }
+    });
+  </script>
+</body>
+</html>
