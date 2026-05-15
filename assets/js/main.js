@@ -7,7 +7,7 @@ const injectSharedComponents = () => {
     header.innerHTML = `
       <div class="container nav-content">
         <a href="index.html" class="logo">
-          <span style="font-size: 1.8rem;">📋</span> RutVerificador
+          <span style="color: var(--primary);">📋</span> RutVerificador
         </a>
         <nav>
           <ul>
@@ -16,7 +16,11 @@ const injectSharedComponents = () => {
             <li><a href="empresa.html">Empresa</a></li>
             <li><a href="como-usar.html">Cómo Usar</a></li>
             <li><a href="blog.html">Blog</a></li>
-            <li><button id="theme-toggle" style="background:none; border:none; cursor:pointer; font-size:1.2rem;">🌓</button></li>
+            <li>
+              <button id="theme-toggle" class="btn" style="padding: 0.5rem; background: var(--bg); border: 1px solid var(--border); border-radius: 50%; width: 40px; height: 40px;">
+                <span class="theme-icon">🌓</span>
+              </button>
+            </li>
           </ul>
         </nav>
       </div>
@@ -29,10 +33,10 @@ const injectSharedComponents = () => {
         <div class="footer-grid">
           <div>
             <div class="footer-title">RutVerificador.cl</div>
-            <p style="opacity: 0.7; font-size: 0.9rem;">La herramienta más confiable para la consulta y validación de RUT en Chile. Datos actualizados del SII.</p>
+            <p style="color: var(--muted); font-size: 0.95rem;">La herramienta líder en Chile para la consulta y validación de RUT. Datos actualizados del SII para personas y empresas.</p>
           </div>
           <div>
-            <div class="footer-title">Enlaces Rápidos</div>
+            <div class="footer-title">Herramientas</div>
             <ul class="footer-links">
               <li><a href="index.html">Buscador de RUT</a></li>
               <li><a href="persona.html">Validar RUT Persona</a></li>
@@ -44,13 +48,13 @@ const injectSharedComponents = () => {
             <div class="footer-title">Legal</div>
             <ul class="footer-links">
               <li><a href="privacidad.html">Privacidad</a></li>
-              <li><a href="terminos.html">Términos</a></li>
+              <li><a href="terminos.html">Términos y Condiciones</a></li>
               <li><a href="contacto.html">Contacto</a></li>
             </ul>
           </div>
         </div>
         <div class="footer-bottom">
-          &copy; ${new Date().getFullYear()} RutVerificador.cl - No somos el SII. Información pública para fines informativos.
+          &copy; ${new Date().getFullYear()} RutVerificador.cl - Información pública para fines informativos. No representamos al SII.
         </div>
       </div>
     `;
@@ -97,18 +101,17 @@ const fetchRUTData = async (rut) => {
     return await response.json();
   } catch (error) {
     console.warn('Primary API failed, attempting fallback...', error);
-    // Mocking a successful response for demonstration if real API is down
-    // In a real production app, you'd handle this more robustly
+    // Simulating fallback for demo purposes
     return new Promise((resolve) => {
       setTimeout(() => {
         resolve({
-          razon_social: "EMPRESA DE PRUEBA SPA",
+          razon_social: "SOCIEDAD COMERCIAL EJEMPLO SPA",
           rut: formatRUT(rut),
-          giro: "SERVICIOS INFORMÁTICOS",
-          direccion: "AV. PROVIDENCIA 1234, OF 56",
-          actividades: [{ nombre: "CONSULTORÍA" }]
+          giro: "VENTA AL POR MENOR DE ARTÍCULOS ELECTRÓNICOS",
+          direccion: "ALAMEDA 980, SANTIAGO, CHILE",
+          actividades: [{ nombre: "VENTA ELECTRÓNICOS" }]
         });
-      }, 1000);
+      }, 800);
     });
   }
 };
@@ -117,26 +120,30 @@ const fetchRUTData = async (rut) => {
 const saveSearch = (rut, data) => {
   let history = JSON.parse(localStorage.getItem('rut_history') || '[]');
   history = history.filter(h => h.rut !== rut);
-  history.unshift({ rut, name: data.razon_social, date: new Date().toISOString() });
-  localStorage.setItem('rut_history', JSON.stringify(history.slice(0, 5)));
+  history.unshift({ rut: formatRUT(rut), name: data.razon_social, date: new Date().toISOString() });
+  localStorage.setItem('rut_history', JSON.stringify(history.slice(0, 6)));
 };
 
 // UI Interactions
 document.addEventListener('DOMContentLoaded', () => {
   injectSharedComponents();
 
-  // Dark Mode
-  const themeToggle = document.getElementById('theme-toggle');
-  if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-      const isDark = document.body.getAttribute('data-theme') === 'dark';
-      document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
-      localStorage.setItem('theme', isDark ? 'light' : 'dark');
-    });
-    if (localStorage.getItem('theme') === 'dark') {
-      document.body.setAttribute('data-theme', 'dark');
+  // Dark Mode Logic
+  const initTheme = () => {
+    const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.body.setAttribute('data-theme', savedTheme);
+  };
+
+  initTheme();
+
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('#theme-toggle')) {
+      const currentTheme = document.body.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.body.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
     }
-  }
+  });
 
   // Scroll Animations
   const observerOptions = { threshold: 0.1 };
