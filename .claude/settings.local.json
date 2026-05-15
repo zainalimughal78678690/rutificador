@@ -2,7 +2,13 @@
   "permissions": {
     "allow": [
       "Bash(git -C \"C:\\\\Users\\\\Mehmood\\\\Downloads\\\\rut-verificador-cl\" status)",
-      "Bash(git add *)"
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(gh auth *)",
+      "Bash(git --version)",
+      "Bash(where git *)",
+      "Bash(git remote *)",
+      "Bash(git push *)"
     ]
   }
 }
